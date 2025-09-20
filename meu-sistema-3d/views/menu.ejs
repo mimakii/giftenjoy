@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Gift Enjoy 3D</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a; /* preto */
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: #ff6600; /* laranja */
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #00aaff; /* azul */
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 250px;
+    }
+
+    li a {
+      display: block;
+      text-decoration: none;
+      background-color: #001f3f; /* azul escuro */
+      color: #ff6600; /* laranja */
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 2px 2px 8px #000;
+    }
+
+    li a:hover {
+      background-color: #ff6600; /* laranja */
+      color: #001f3f; /* azul escuro */
+      transform: scale(1.05);
+      box-shadow: 4px 4px 12px #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gift Enjoy 3D</h1>
+  <p>Olá <%= user %></p>
+  <ul>
+    <li><a href="/calcular">Calcular preços</a></li>
+    <li><a href="/pedidos">Anotar / Ver pedidos</a></li>
+    <li><a href="/logout">Sair</a></li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Calcular</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a; /* preto */
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #ff6600; /* laranja */
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    form {
+      background-color: #001f3f; /* azul escuro */
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #000;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff6600; /* laranja */
+      color: #001f3f; /* azul escuro */
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 2px 2px 8px #000;
+    }
+
+    button:hover {
+      background-color: #001f3f; /* azul escuro */
+      color: #ff6600; /* laranja */
+      transform: scale(1.05);
+      box-shadow: 4px 4px 12px #000;
+    }
+
+    h2 {
+      color: #ff6600;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 5px #000;
+    }
+
+    p {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #ff6600;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background-color: #001f3f;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      background-color: #ff6600;
+      color: #001f3f;
+      transform: scale(1.05);
+      box-shadow: 2px 2px 8px #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calcular preço</h1>
+  <form action="/calcular" method="post">
+    <input name="cliente" placeholder="Cliente" required>
+    <input name="produto" placeholder="Produto" required>
+    <input name="gramas" type="number" step="0.01" placeholder="Gramas por peça" required>
+    <input name="quantidade" type="number" value="1" placeholder="Quantidade" required>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <% if (resultado) { %>
+    <div style="background-color:#001f3f; padding:20px; border-radius:15px; box-shadow:0 0 15px #000; width:300px; margin-bottom:20px;">
+      <h2>Resultado</h2>
+      <p>Cliente: <%= resultado.cliente %></p>
+      <p>Produto: <%= resultado.produto %></p>
+      <p>Custo filamento: R$ <%= resultado.custo %></p>
+      <p>Sugestão de venda: R$ <%= resultado.venda %></p>
+    </div>
+  <% } %>
+
+  <a href="/menu">Voltar</a>
+</body>
+</html>

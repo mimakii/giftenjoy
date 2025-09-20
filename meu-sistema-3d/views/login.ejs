@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a; /* preto */
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .login-container {
+      background-color: #001f3f; /* azul escuro */
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #000;
+      width: 300px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff6600; /* laranja */
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 5px #000;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 15px;
+      text-align: left;
+      color: #00aaff; /* azul claro */
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff6600; /* laranja */
+      color: #001f3f; /* azul escuro */
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 2px 2px 8px #000;
+    }
+
+    button:hover {
+      background-color: #001f3f; /* azul escuro */
+      color: #ff6600; /* laranja */
+      transform: scale(1.05);
+      box-shadow: 4px 4px 12px #000;
+    }
+
+    .error {
+      color: #ff3300;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Login</h1>
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+    <form action="/login" method="post">
+      <label>Usuário:
+        <input name="user" required>
+      </label>
+      <label>Senha:
+        <input name="pass" type="password" required>
+      </label>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</body>
+</html>
